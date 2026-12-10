@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+
+// PLACEHOLDER case studies — replace with real projects + photos from client.
+const projects = [
+  { h: "Hillside Stabilization — [Location]", p: "Placeholder: landslide remediation with soil nails, tiebacks and caisson-supported retaining wall on a limited-access hillside site. Replace with actual project description, photos and outcome." },
+  { h: "Historic Foundation Replacement — [Location]", p: "Placeholder: original 1920s stone foundation replaced with reinforced concrete; home lifted, leveled and seismically retrofitted. Replace with actual project." },
+  { h: "Limited-Access Deep Foundations — [Location]", p: "Placeholder: interior helical pier installation with load testing beneath an occupied home. Replace with actual project." },
+];
+---
+<Base title="Specialty Projects & Case Studies — John S. Carter Inc." description="Complex foundation, hillside and limited-access projects on the Central Coast — case studies, before-and-after photos and customer reviews.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Specialty projects &amp; case studies</h1>
+      <p class="lede">The complex projects — limited access, hillsides, historic homes, deep foundations — that showcase 70 years of specialized equipment and experience.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Case studies</h2>
+      <div class="grid c3" style="margin-top:1.2rem">
+        {projects.map((p, i) => (
+          <div class="card">
+            <Ph id={`CASE-0${i+1}`} label="Before/after or hero shot of this project" ratio="4/3" />
+            <h3 style="margin-top:.8rem">{p.h}</h3><p>{p.p}</p>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:1.4rem;color:var(--gray)"><em>Full case studies with project photography coming soon.</em></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Testimonials &amp; reviews</h2>
+      <p class="lede">Customer testimonials and review links will appear here.</p>
+      <!-- TESTIMONIALS: paste client-provided quotes here, each with first name + city where permitted -->
+    </div>
+  </section>
+</Base>

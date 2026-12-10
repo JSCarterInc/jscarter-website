@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+
+const groups = [
+  { h: "Interior Signs", items: ["Sloping, uneven or unlevel floors", "Sagging, soft or excessively bouncy floors", "Cracks in drywall or plaster", "Diagonal cracks extending from the corners of windows and doors", "Doors and windows that stick or no longer open and close properly", "Doors that swing open or closed on their own", "Gaps between walls, ceilings and floors", "Separation between baseboards and flooring", "Cabinets or countertops separating from walls", "Cracking or separation around fireplaces", "Cracked floor tiles or concrete slabs", "Visible changes in floor elevations between rooms", "Recurring cracks in areas that have previously been repaired"] },
+  { h: "Exterior Signs", items: ["Cracks in exterior stucco, brick or masonry", "Horizontal, vertical or diagonal cracks in concrete foundations", "Separation between additions and the original structure", "Chimneys leaning or separating from the home", "Separation at rooflines, fascia or exterior framing", "Visibly leaning or displaced exterior walls", "Concrete walkways, patios or stairs separating from the home", "Settlement or movement of porches and decks", "Deteriorating, crumbling or spalling concrete", "Exposed or corroded reinforcing steel", "Visible movement or displacement of the foundation"] },
+  { h: "Crawlspace & Structural Support Issues", items: ["Leaning, rotating or displaced posts and piers", "Cracked or deteriorated concrete pier blocks", "Posts supported directly on dirt, stone, bricks or other inadequate materials", "Loose or displaced foundation shims", "Inadequate interior floor support", "Missing or inadequate seismic strapping", "Missing foundation anchor bolts or retrofit brackets", "Unbraced cripple walls", "Deteriorated original stone or concrete foundations", "Earth-to-wood contact", "Moisture-related deterioration of structural components"] },
+  { h: "Drainage & Moisture Issues", items: ["Standing water in the crawlspace", "Persistent moisture or damp soil beneath the home", "Musty odors coming from the crawlspace", "Water collecting around the foundation", "Grading that slopes toward the home", "Soil erosion around or beneath foundations", "Inadequate gutters and downspouts", "Poor crawlspace ventilation", "Water intrusion through foundation or retaining walls", "White mineral deposits on concrete or masonry surfaces", "Seasonal movement associated with changes in soil moisture"] },
+  { h: "Hillside & Retaining Wall Issues", items: ["Leaning, rotating or bowing retaining walls", "Cracking or separation in retaining walls", "Horizontal or vertical displacement of retaining walls", "Cracks developing in the soil on hillsides", "Settlement of driveways, patios or exterior improvements", "Visible erosion or movement of hillside soils", "Separation between the home and surrounding hardscape", "Leaning or displaced deck support posts", "Bulging or slumping slopes", "Recurring movement following periods of heavy rainfall"] },
+];
+const when = ["Purchasing or selling a home", "Planning a remodel, addition or major renovation", "Evaluating the condition of an older or historic home", "Reviewing previously completed foundation repairs", "Determining whether a home has adequate seismic connections", "Establishing baseline floor elevations to monitor future movement", "Observing new or worsening cracks or other signs of structural movement", "Experiencing significant drainage problems or hillside movement"];
+const faqs = [
+  { q: "I found a crack. Should I panic?", a: "No. Minor shrinkage cracking, historical settlement and normal building movement are common, particularly in older homes. An inspection determines the cause and severity — and whether anything needs to be done at all." },
+  { q: "When should I schedule an inspection?", a: "When you notice new or worsening signs of movement, before buying or selling, before a remodel, or when you want a baseline to monitor an older home. Early evaluation is almost always cheaper than late repair." },
+];
+---
+<Base title="Signs of Foundation Problems — John S. Carter Inc." description="Interior, exterior, crawlspace, drainage and hillside warning signs that may indicate foundation settlement or structural movement — and when to schedule an inspection.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Signs of foundation problems</h1>
+      <p class="lede">Foundation settlement and structural movement can show up in many areas of a home. If you notice the conditions below, a professional inspection can determine the cause, the severity — and whether repairs are needed at all.</p>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class={`section ${i % 2 ? 'alt' : ''}`} style="padding-top:2.2rem;padding-bottom:2.2rem">
+      <div class="wrap">
+        <h2>{g.h}</h2>
+        <ul class="signs">{g.items.map(it => <li>{it}</li>)}</ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section navy">
+    <div class="wrap">
+      <h2>When should you schedule a foundation inspection?</h2>
+      <ul class="signs" style="margin-top:1.2rem">{when.map(w => <li style="--navy:#fff">{w}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width:860px">
+      <h2>Not every crack requires foundation repair</h2>
+      <p>Not all foundation cracks, uneven floors or signs of movement indicate a significant structural problem. Minor shrinkage cracking, historical settlement and normal building movement are common, particularly in older homes.</p>
+      <p>At John S. Carter Inc., we evaluate the existing foundation, construction methods, site conditions, drainage and evidence of movement to determine whether repairs are warranted. In some cases, minor repairs, preventative maintenance or monitoring for future movement may be all that is recommended.</p>
+      <p>If you are experiencing any of these conditions or have concerns about your foundation, <a href="/contact/">contact us to schedule a foundation inspection</a>.</p>
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} />
+</Base>

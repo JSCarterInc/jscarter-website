@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { services, capabilities } from '../../data/services.js';
+---
+<Base title="Services — John S. Carter Inc. | Foundation Repair, Inspections & Construction" current="services">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Services</h1>
+      <p class="lede">Six areas of specialized expertise — delivered by our own crews with company-owned equipment, from minor residential repairs to complex structural projects.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid c3">
+        {services.map(s => (
+          <div class="card">
+            <h3><a href={`/services/${s.slug}/`}>{s.nav}</a></h3>
+            <p>{s.card}</p>
+            <a class="more" href={`/services/${s.slug}/`}>Learn more &rarr;</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Capabilities</h2>
+      <ul class="signs" style="max-width:52em">
+        {capabilities.map(c => <li>{c}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+const { title, description = "Foundation repair, inspections, seismic retrofitting, retaining walls and deep foundations on the Central Coast since 1954. John S. Carter Inc. — CSLB #157378.", current = "" } = Astro.props;
+const PHONE = "805-325-1772";
+const PHONE_TEL = "8053251772";
+const EMAIL = "jscarterinc@msn.com";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" /><!-- PRE-LAUNCH: remove at launch -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/images/jsc-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "GeneralContractor",
+      "name": "John S. Carter Inc.",
+      "foundingDate": "1954",
+      "telephone": "+1-805-325-1772",
+      "email": EMAIL,
+      "url": "https://www.example.com",
+      "address": [
+        { "@type": "PostalAddress", "streetAddress": "5750 Dawson Ave.", "addressLocality": "Goleta", "addressRegion": "CA", "postalCode": "93117" },
+        { "@type": "PostalAddress", "streetAddress": "1102 Highland Rd.", "addressLocality": "Santa Ynez", "addressRegion": "CA", "postalCode": "93460" }
+      ],
+      "areaServed": ["Santa Barbara County CA", "Ventura County CA", "San Luis Obispo County CA"],
+      "knowsAbout": ["Foundation repair", "Foundation inspections", "Seismic retrofitting", "Helical piers", "Retaining walls", "Hillside stabilization", "Drainage"]
+    })} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar">
+        <div class="wrap">
+          <span class="est hide-m">Est. 1954 &middot; CSLB License #157378</span>
+          <span>Call or text <a href={`tel:${PHONE_TEL}`}>{PHONE}</a> <span class="hide-m">&middot; <a href={`mailto:${EMAIL}`}>{EMAIL}</a></span></span>
+        </div>
+      </div>
+      <div class="nav-row">
+        <a class="brand" href="/" aria-label="John S. Carter Inc. home">
+          <img src="/images/jsc-logo.png" alt="John S. Carter Inc. — Lic #157378 — Est. 1954" width="190" height="92" />
+        </a>
+        <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('nav.main').classList.toggle('open')">&#9776;</button>
+        <nav class="main" aria-label="Primary">
+          <a href="/" aria-current={current === "home" ? "page" : undefined}>Home</a>
+          <a href="/about/" aria-current={current === "about" ? "page" : undefined}>About</a>
+          <a href="/services/" aria-current={current === "services" ? "page" : undefined}>Services</a>
+          <a href="/contact/" aria-current={current === "contact" ? "page" : undefined}>Contact</a>
+          <a class="nav-cta" href="/contact/">Request an Inspection</a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <section class="section navy" id="cta">
+      <div class="wrap" style="text-align:center">
+        <h2>Concerned about your foundation?</h2>
+        <p class="lede" style="margin-inline:auto">We evaluate existing conditions before recommending repairs — and when no work is needed, we're happy to tell you so.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-solid" href="/contact/">Request a Foundation Inspection</a>
+          <a class="btn btn-ghost" href={`tel:${PHONE_TEL}`}>Call {PHONE}</a>
+          <a class="btn btn-ghost" href={`sms:${PHONE_TEL}`}>Text Us</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="cols">
+          <div class="flogo">
+            <img src="/images/jsc-logo-white.png" alt="John S. Carter Inc." width="230" height="111" loading="lazy" />
+            <p>Three generations of foundation repair, structural work and specialized construction on the Central Coast.</p>
+            <p>Call or text <a href={`tel:${PHONE_TEL}`}>{PHONE}</a><br />
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              <li><a href="/services/foundation-inspections/">Inspections &amp; Floor Level Surveys</a></li>
+              <li><a href="/services/foundation-repair/">Foundation Repair &amp; Leveling</a></li>
+              <li><a href="/services/seismic-retrofitting/">Seismic Retrofitting</a></li>
+              <li><a href="/services/retaining-walls-hillside/">Retaining Walls &amp; Hillside</a></li>
+              <li><a href="/services/drainage-waterproofing/">Drainage &amp; Waterproofing</a></li>
+              <li><a href="/services/new-construction-deep-foundations/">New Construction &amp; Deep Foundations</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="/about/">About Us</a></li>
+              <li><a href="/signs-of-foundation-problems/">Signs of Foundation Problems</a></li>
+              <li><a href="/specialty-projects/">Specialty Projects &amp; Case Studies</a></li>
+              <li><a href="/faq/">Frequently Asked Questions</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Locations</h4>
+            <ul>
+              <li>Shop &amp; Yard<br />5750 Dawson Ave., Goleta, CA 93117</li>
+              <li style="margin-top:.7rem">Office<br />1102 Highland Rd., Santa Ynez, CA 93460</li>
+            </ul>
+            <h4 style="margin-top:1.2rem">Service Area</h4>
+            <p style="margin:0">Santa Barbara, Ventura &amp; San Luis Obispo Counties — Santa Barbara to Santa Maria, Ojai to Pismo Beach.</p>
+          </div>
+        </div>
+        <div class="legal">
+          <span>&copy; {new Date().getFullYear()} John S. Carter Inc. &middot; CSLB License #157378 &middot; Est. 1954</span>
+          <span>CHANCE&reg; Certified Installer &middot; BBB A+ Rated</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

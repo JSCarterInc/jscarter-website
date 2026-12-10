@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import FaqList from '../../components/FaqList.astro';
+import { services } from '../../data/services.js';
+import Ph from '../../components/Ph.astro';
+
+export function getStaticPaths() {
+  return services.map(s => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<Base title={`${s.title} — John S. Carter Inc.`} description={s.card} current="services">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb" style="color:#9db3d8"><a href="/services/" style="color:#9db3d8">Services</a> / {s.nav}</p>
+      <h1>{s.title}</h1>
+      <p class="lede">{s.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width:860px">
+      <Ph id={`SVC-${s.slug.toUpperCase().slice(0,12)}-01`} label={s.photo ?? `Lead photo: ${s.nav} in progress`} ratio="21/9" />
+      <div style="height:1.8rem"></div>
+      {s.sections.map(sec => (
+        <div style="margin-bottom:2.2rem">
+          <h2>{sec.h}</h2>
+          <p>{sec.p}</p>
+          {sec.list && <ul class="svc-list">{sec.list.map(i => <li>{i}</li>)}</ul>}
+          {sec.photo && <Ph id={sec.photoId} label={sec.photo} ratio="16/7" />}
+        </div>
+      ))}
+
+      {s.more && (
+        <div style="margin-bottom:2.2rem">
+          <h2>Related Services</h2>
+          <ul class="svc-list">{s.more.map(i => <li>{i}</li>)}</ul>
+        </div>
+      )}
+
+      {s.chance && (
+        <div class="callout chance">
+          <h3>CHANCE&reg; Certified Installer</h3>
+          <p>John S. Carter Inc. is a certified installer of CHANCE&reg; helical piers and anchors — the industry's leading engineered helical foundation systems — and performs helical pile load testing.</p>
+        </div>
+      )}
+
+      <div class="callout">
+        <h3>Not sure what your property needs?</h3>
+        <p>Start with an inspection. We evaluate existing conditions before recommending repairs, explain your options and costs, and when no work is needed, we say so. <a href="/contact/">Request a foundation inspection &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <FaqList faqs={s.faqs} heading={`${s.nav} — FAQs`} />
+</Base>

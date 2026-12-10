@@ -1,0 +1,34 @@
+---
+// Photo placeholder. Swap with <img> when client photography arrives.
+// id maps to the shot list; label describes the intended shot.
+const { id, label, ratio = "16/9" } = Astro.props;
+---
+<div class="ph" style={`aspect-ratio:${ratio}`}>
+  <span class="ph-tag">{id}</span>
+  <span class="ph-label">{label}</span>
+</div>
+<style>
+  .ph {
+    position: relative; width: 100%;
+    background: linear-gradient(135deg, #e3e6eb 0%, #d2d7df 100%);
+    border: 1px solid #c3c9d3; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .ph::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), #c3c9d3 50%, transparent calc(50% + 1px));
+    opacity: .6;
+  }
+  .ph-label {
+    position: relative; background: rgba(255,255,255,.88);
+    padding: .4rem .9rem; border-radius: 3px;
+    font-size: .85rem; color: #5c6470; text-align: center; max-width: 85%;
+  }
+  .ph-tag {
+    position: absolute; top: .5rem; left: .6rem;
+    font-family: var(--font-head); font-weight: 600; font-size: .78rem;
+    letter-spacing: .08em; color: #8b93a1;
+  }
+</style>

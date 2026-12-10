@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { services } from '../data/services.js';
+---
+<Base title="Contact — John S. Carter Inc. | Request a Foundation Inspection" current="contact" description="Request a foundation inspection or estimate. Call or text 805-325-1772. Serving Santa Barbara, Ventura and San Luis Obispo Counties since 1954.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p class="lede">Request a foundation inspection or tell us about your project. Free estimates for homeowners; real estate transaction inspections provided as a paid service.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid c2" style="gap:3rem; align-items:start">
+        <div>
+          <h2>Request an inspection or estimate</h2>
+          <form class="inquiry" name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
+            <input type="hidden" name="form-name" value="inquiry" />
+            <p class="sr-only"><label>Don't fill this out: <input name="bot-field" /></label></p>
+            <div><label for="f-name">Name *</label><input id="f-name" name="name" required /></div>
+            <div><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" required /></div>
+            <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" /></div>
+            <div><label for="f-method">Preferred contact method</label>
+              <select id="f-method" name="contact_method"><option>Call</option><option>Text</option><option>Email</option></select></div>
+            <div class="full"><label for="f-address">Property address</label><input id="f-address" name="address" /></div>
+            <div class="full"><label for="f-service">Service requested</label>
+              <select id="f-service" name="service">
+                <option>Foundation inspection</option>
+                <option>Real estate foundation inspection</option>
+                {services.map(s => <option>{s.nav}</option>)}
+                <option>Other / not sure</option>
+              </select></div>
+            <div class="full"><label for="f-desc">Brief description</label><textarea id="f-desc" name="description"></textarea></div>
+            <div class="full"><button class="btn btn-solid" type="submit">Send Request</button></div>
+          </form>
+        </div>
+        <div>
+          <h2>Reach us directly</h2>
+          <p style="font-size:1.25rem"><strong>Call or text:</strong> <a href="tel:8053251772">805-325-1772</a><br />
+          <strong>Email:</strong> <a href="mailto:jscarterinc@msn.com">jscarterinc@msn.com</a></p>
+          <div class="btn-row">
+            <a class="btn btn-solid" href="tel:8053251772">Call Us</a>
+            <a class="btn btn-ghost" href="sms:8053251772">Text Us</a>
+          </div>
+          <h3 style="margin-top:2rem">Locations</h3>
+          <p><strong>Shop, yard &amp; deliveries</strong><br />5750 Dawson Ave., Goleta, CA 93117</p>
+          <p><strong>Office &amp; mailing</strong><br />1102 Highland Rd., Santa Ynez, CA 93460</p>
+          <h3 style="margin-top:2rem">Service area</h3>
+          <p>Santa Barbara South Coast &middot; Santa Ynez Valley &middot; Northern Santa Barbara County &middot; Ventura County &middot; San Luis Obispo County. Other areas considered depending on project size and scope.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

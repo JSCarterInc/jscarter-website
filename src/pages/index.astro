@@ -1,33 +1,126 @@
 ---
-const title = "John S Carter Inc";
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import Ph from '../components/Ph.astro';
+import { services } from '../data/services.js';
+
+const signs = [
+  "Sloping or uneven floors",
+  "Cracks in walls and ceilings",
+  "Sticking doors and windows",
+  "Cracks in concrete foundations",
+  "Separating fireplaces and chimneys",
+  "Deteriorating concrete",
+  "Moisture in crawlspaces",
+  "Leaning or cracking retaining walls"
+];
+const homeFaqs = [
+  { q: "Does every foundation crack need repair?", a: "No. Minor shrinkage cracking may not warrant structural repair. We evaluate the pattern, condition and other site-specific evidence before recommending a repair." },
+  { q: "What if no major repairs are needed?", a: "We are always happy to give a good report. If no work is necessary, we let you know — we may recommend maintenance, minor improvements or monitoring rather than unnecessary foundation work." },
+  { q: "Do I need an engineer or soils report?", a: "Requirements vary by project. We can design or help coordinate the necessary design, geotechnical and permitting steps." },
+  { q: "What areas do you serve?", a: "Santa Barbara, Ventura and San Luis Obispo Counties — including the Santa Barbara South Coast, Santa Ynez Valley, Lompoc, Santa Maria, Ojai and the Five Cities area." }
+];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>{title}</title>
-    <style>
-      :root { --ink: #1e2321; --bg: #f4f1ea; --accent: #b4511e; }
-      body {
-        margin: 0; min-height: 100vh; display: grid; place-items: center;
-        background: var(--bg); color: var(--ink);
-        font-family: Georgia, 'Times New Roman', serif; text-align: center;
-      }
-      main { padding: 2rem; }
-      h1 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: .02em; margin: 0 0 .5rem; }
-      .rule { width: 72px; height: 3px; background: var(--accent); margin: 1rem auto; }
-      p { font-size: 1.05rem; color: #4b4f4d; }
-      .ok { margin-top: 2.5rem; font-size: .8rem; color: #8a8d8b; letter-spacing: .08em; text-transform: uppercase; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>John S Carter Inc</h1>
-      <div class="rule"></div>
-      <p>Foundation &amp; structural work — new site under construction.</p>
-      <p class="ok">Build pipeline test · {new Date().toISOString().slice(0,10)}</p>
-    </main>
-  </body>
-</html>
+<Base title="John S. Carter Inc. — Foundation Repair & Inspections, Central Coast — Est. 1954" current="home">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+      <span class="est-badge">Est. 1954 &middot; Three Generations &middot; CSLB #157378</span>
+      <h1>Central Coast foundation experts for over 70 years</h1>
+      <p class="lede">Structural foundation repairs, deep foundation systems, house leveling, seismic retrofitting, retaining walls, slope stabilization and limited-access construction — plus foundation inspections for homeowners and real estate transactions.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="/contact/">Request a Foundation Inspection</a>
+        <a class="btn btn-ghost" href="/contact/">Contact Us About Your Project</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">1954</div><div class="lbl">Established</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">Generations of ownership</div></div>
+        <div class="stat"><div class="num">70+</div><div class="lbl">Years on the Central Coast</div></div>
+      </div>
+      </div>
+      <div class="hero-media"><Ph id="HOME-01" label="Hero: signature project — crew + specialized equipment on a Central Coast jobsite" ratio="4/5" /></div>
+    </div>
+  </section>
+
+  <div class="cred-strip">
+    <div class="wrap">
+      <span><strong>CSLB</strong> License #157378</span>
+      <span><strong>CHANCE&reg;</strong> Certified Installer</span>
+      <span><strong>BBB</strong> A+ Rating</span>
+      <span><strong>SBCA</strong> Member</span>
+      <span><strong>HPA</strong> Member</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Built on 70 years of specialized expertise</h2>
+      <div class="grid c2" style="align-items:start; gap:2.5rem">
+        <div>
+          <p>John S. Carter Inc. was founded in 1954 by a pioneer in foundation repair who developed — and patented — much of the specialized equipment still in use today. Three generations later, the company remains family-owned and committed to the same things: hard work, innovation, quality craftsmanship and service to our local communities.</p>
+          <p>Most work is performed by our own employees using company-owned equipment, giving us greater control over quality, scheduling and workmanship — on everything from minor residential repairs to complex hillside stabilization.</p>
+          <p><a href="/about/">Read our story &rarr;</a></p>
+        </div>
+        <div>
+          <Ph id="HOME-02" label="Heritage: historic company photo or John S. Carter-era equipment" ratio="3/2" />
+          <p style="margin-top:1rem">Every property is different. We evaluate existing construction, site conditions, drainage and evidence of movement before recommending repairs — then explain the available options and costs so you can make an informed decision.</p>
+          <p>Our recommendations are individualized, based on structural loads, soils, drainage and settlement patterns rather than a one-size-fits-all system. When monitoring or a less invasive repair is the right answer, that's what we recommend.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="lede">From inspection to engineered repair to new construction — one company, our own crews and equipment.</p>
+      <div class="grid c3" style="margin-top:1.6rem">
+        {services.map(s => (
+          <div class="card">
+            <h3><a href={`/services/${s.slug}/`}>{s.nav}</a></h3>
+            <p>{s.card}</p>
+            <a class="more" href={`/services/${s.slug}/`}>Learn more &rarr;</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Common signs of foundation problems</h2>
+      <p class="lede">If you notice any of these conditions, a professional foundation inspection can determine the cause, severity and whether repairs are actually needed.</p>
+      <ul class="signs">
+        {signs.map(s => <li>{s}</li>)}
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="/signs-of-foundation-problems/">See the full list of warning signs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Serving the Central Coast</h2>
+      <div class="grid c3" style="margin-top:1rem">
+        <div>
+          <h3>Santa Barbara County</h3>
+          <p>Santa Barbara, Montecito, Hope Ranch, Goleta, Carpinteria, Summerland, Santa Ynez, Solvang, Los Olivos, Ballard, Buellton, Lompoc, Santa Maria, Orcutt, Los Alamos, Vandenberg, Hollister Ranch</p>
+        </div>
+        <div>
+          <h3>Ventura County</h3>
+          <p>Ventura, Ojai, Oak View, Camarillo</p>
+        </div>
+        <div>
+          <h3>San Luis Obispo County</h3>
+          <p>Nipomo, Arroyo Grande, Pismo Beach</p>
+        </div>
+      </div>
+      <p style="color:var(--gray)">Other areas considered depending on project size and scope.</p>
+    </div>
+  </section>
+
+  <FaqList faqs={homeFaqs} />
+
+</Base>
