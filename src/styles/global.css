@@ -261,3 +261,16 @@ footer.site .flogo img { width: 230px; margin-bottom: .8rem; }
   .svc-split.flip .svc-media { order: 0; }
   .signs.cols { columns: 1; }
 }
+
+/* ---- Service area rows ---- */
+.area-rows { margin: 1.4rem 0 0; }
+.area-rows > div {
+  display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem;
+  padding: 1rem 0; border-top: 1px solid #d9dde6; align-items: baseline;
+}
+.area-rows > div:last-child { border-bottom: 1px solid #d9dde6; }
+.area-rows dt { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 1.25rem; color: var(--navy); text-transform: uppercase; letter-spacing: .02em; }
+.area-rows dd { margin: 0; color: var(--gray); }
+@media (max-width: 700px) {
+  .area-rows > div { grid-template-columns: 1fr; gap: .25rem; }
+}
