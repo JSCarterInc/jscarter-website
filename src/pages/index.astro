@@ -16,19 +16,19 @@ const signs = [
 ];
 const homeFaqs = [
   { q: "Does every foundation crack need repair?", a: "No. Minor shrinkage cracking may not warrant structural repair. We evaluate the pattern, condition and other site-specific evidence before recommending a repair." },
-  { q: "What if no major repairs are needed?", a: "We are always happy to give a good report. If no work is necessary, we let you know — we may recommend maintenance, minor improvements or monitoring rather than unnecessary foundation work." },
+  { q: "What if no major repairs are needed?", a: "We are always happy to give a good report. If no work is necessary, we let you know. We may recommend maintenance, minor improvements or monitoring rather than unnecessary foundation work." },
   { q: "Do I need an engineer or soils report?", a: "Requirements vary by project. We can design or help coordinate the necessary design, geotechnical and permitting steps." },
-  { q: "What areas do you serve?", a: "Santa Barbara, Ventura and San Luis Obispo Counties — including the Santa Barbara South Coast, Santa Ynez Valley, Lompoc, Santa Maria, Ojai and the Five Cities area." }
+  { q: "What areas do you serve?", a: "Santa Barbara, Ventura and San Luis Obispo Counties, including the Santa Barbara South Coast, Santa Ynez Valley, Lompoc, Santa Maria, Ojai and the Five Cities area." }
 ];
 ---
-<Base title="John S. Carter Inc. — Foundation Repair & Inspections, Central Coast — Est. 1954" current="home">
+<Base title="John S. Carter Inc. | Foundation Repair & Inspections, Central Coast | Est. 1954" current="home">
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
       <span class="est-badge">Est. 1954 &middot; Three Generations &middot; CSLB #157378</span>
       <h1>Central Coast foundation experts for over 70 years</h1>
-      <p class="lede">Structural foundation repairs, deep foundation systems, house leveling, seismic retrofitting, retaining walls, slope stabilization and limited-access construction — plus foundation inspections for homeowners and real estate transactions.</p>
+      <p class="lede">Structural foundation repairs, deep foundation systems, house leveling, seismic retrofitting, retaining walls, slope stabilization and limited-access construction, plus foundation inspections for homeowners and real estate transactions.</p>
       <div class="btn-row">
         <a class="btn btn-solid" href="/contact/">Request a Foundation Inspection</a>
         <a class="btn btn-ghost" href="/contact/">Contact Us About Your Project</a>
@@ -39,7 +39,7 @@ const homeFaqs = [
         <div class="stat"><div class="num">70+</div><div class="lbl">Years on the Central Coast</div></div>
       </div>
       </div>
-      <div class="hero-media"><Ph id="HOME-01" label="Hero: signature project — crew + specialized equipment on a Central Coast jobsite" ratio="4/5" /></div>
+      <div class="hero-media"><Ph id="HOME-01" label="Hero: signature project, crew and specialized equipment on a Central Coast jobsite" ratio="4/5" /></div>
     </div>
   </section>
 
@@ -55,18 +55,26 @@ const homeFaqs = [
 
   <section class="section">
     <div class="wrap">
-      <h2>Built on 70 years of specialized expertise</h2>
-      <div class="grid c2" style="align-items:start; gap:2.5rem">
-        <div>
-          <p>John S. Carter Inc. was founded in 1954 by a pioneer in foundation repair who developed — and patented — much of the specialized equipment still in use today. Three generations later, the company remains family-owned and committed to the same things: hard work, innovation, quality craftsmanship and service to our local communities.</p>
-          <p>Most work is performed by our own employees using company-owned equipment, giving us greater control over quality, scheduling and workmanship — on everything from minor residential repairs to complex hillside stabilization.</p>
+      <div class="svc-split">
+        <div class="svc-copy">
+          <h2>Built on 70 years of specialized expertise</h2>
+          <p>John S. Carter Inc. was founded in 1954 by a pioneer in foundation repair who developed and patented much of the specialized equipment still in use today. Three generations later, the company remains family-owned and committed to the same things: hard work, innovation, quality craftsmanship and service to our local communities.</p>
+          <p>Most work is performed by our own employees using company-owned equipment, giving us greater control over quality, scheduling and workmanship, on everything from minor residential repairs to complex hillside stabilization.</p>
           <p><a href="/about/">Read our story &rarr;</a></p>
         </div>
-        <div>
-          <Ph id="HOME-02" label="Heritage: historic company photo or John S. Carter-era equipment" ratio="3/2" />
-          <p style="margin-top:1rem">Every property is different. We evaluate existing construction, site conditions, drainage and evidence of movement before recommending repairs — then explain the available options and costs so you can make an informed decision.</p>
-          <p>Our recommendations are individualized, based on structural loads, soils, drainage and settlement patterns rather than a one-size-fits-all system. When monitoring or a less invasive repair is the right answer, that's what we recommend.</p>
+        <div class="svc-media">
+          <Ph id="HOME-02" label="Heritage: historic company photo or John S. Carter-era equipment" ratio="4/3" />
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy">
+    <div class="wrap">
+      <h2>Every property is different</h2>
+      <div class="grid c2" style="gap:2.5rem; margin-top:1.2rem">
+        <p style="margin:0">We evaluate existing construction, site conditions, drainage and evidence of movement before recommending repairs, then explain the available options and costs so you can make an informed decision.</p>
+        <p style="margin:0">Our recommendations are individualized, based on structural loads, soils, drainage and settlement patterns rather than a one-size-fits-all system. When monitoring or a less invasive repair is the right answer, that's what we recommend.</p>
       </div>
     </div>
   </section>
@@ -74,7 +82,7 @@ const homeFaqs = [
   <section class="section alt">
     <div class="wrap">
       <h2>Services</h2>
-      <p class="lede">From inspection to engineered repair to new construction — one company, our own crews and equipment.</p>
+      <p class="lede">From inspection to engineered repair to new construction: one company, our own crews and equipment.</p>
       <div class="grid c3" style="margin-top:1.6rem">
         {services.map(s => (
           <div class="card">

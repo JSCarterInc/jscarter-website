@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props;
 ---
-<Base title={`${s.title} — John S. Carter Inc.`} description={s.card} current="services">
+<Base title={`${s.title} | John S. Carter Inc.`} description={s.card} current="services">
   <section class="page-hero">
     <div class="wrap">
       <p class="crumb" style="color:#9db3d8"><a href="/services/" style="color:#9db3d8">Services</a> / {s.nav}</p>
@@ -41,7 +41,7 @@ const { s } = Astro.props;
       {s.chance && (
         <div class="callout chance">
           <h3>CHANCE&reg; Certified Installer</h3>
-          <p>John S. Carter Inc. is a certified installer of CHANCE&reg; helical piers and anchors — the industry's leading engineered helical foundation systems — and performs helical pile load testing.</p>
+          <p>John S. Carter Inc. is a certified installer of CHANCE&reg; helical piers and anchors, the industry's leading engineered helical foundation systems, and performs helical pile load testing.</p>
         </div>
       )}
 
@@ -52,5 +52,5 @@ const { s } = Astro.props;
     </div>
   </section>
 
-  <FaqList faqs={s.faqs} heading={`${s.nav} — FAQs`} />
+  <FaqList faqs={s.faqs} heading={`${s.nav} FAQs`} />
 </Base>

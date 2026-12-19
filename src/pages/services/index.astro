@@ -1,33 +1,49 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Ph from '../../components/Ph.astro';
 import { services, capabilities } from '../../data/services.js';
 ---
-<Base title="Services — John S. Carter Inc. | Foundation Repair, Inspections & Construction" current="services">
+<Base title="Services | John S. Carter Inc. | Foundation Repair, Inspections & Construction" current="services">
   <section class="page-hero">
     <div class="wrap">
       <h1>Services</h1>
-      <p class="lede">Six areas of specialized expertise — delivered by our own crews with company-owned equipment, from minor residential repairs to complex structural projects.</p>
+      <p class="lede">Six areas of specialized expertise, delivered by our own crews with company-owned equipment, from minor residential repairs to complex structural projects.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" style="padding-block:1.75rem">
     <div class="wrap">
-      <div class="grid c3">
-        {services.map(s => (
-          <div class="card">
-            <h3><a href={`/services/${s.slug}/`}>{s.nav}</a></h3>
-            <p>{s.card}</p>
-            <a class="more" href={`/services/${s.slug}/`}>Learn more &rarr;</a>
-          </div>
-        ))}
-      </div>
+      <nav class="svc-jump" aria-label="Services on this page">
+        {services.map(s => <a href={`#${s.slug}`}>{s.nav}</a>)}
+      </nav>
     </div>
   </section>
+
+  {services.map((s, i) => (
+    <section id={s.slug} class={`section svc-row ${i % 2 ? '' : 'alt'}`}>
+      <div class="wrap">
+        <div class={`svc-split ${i % 2 ? 'flip' : ''}`}>
+          <div class="svc-copy">
+            <h2><a href={`/services/${s.slug}/`}>{s.nav}</a></h2>
+            <p>{s.intro}</p>
+            <ul class="svc-points">
+              {s.sections.slice(0, 4).map(sec => <li>{sec.h}</li>)}
+            </ul>
+            <a class="btn btn-ghost" href={`/services/${s.slug}/`}>Learn more &rarr;</a>
+          </div>
+          <div class="svc-media">
+            <Ph id={`SVC-${s.slug.toUpperCase().slice(0,12)}-01`} label={s.photo ?? `${s.nav} in progress`} ratio="4/3" />
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
 
   <section class="section alt">
     <div class="wrap">
       <h2>Capabilities</h2>
-      <ul class="signs" style="max-width:52em">
+      <p class="lede" style="margin-bottom:1.5rem">Across every service category, our company-owned equipment and crews allow us to take on work that others refer out.</p>
+      <ul class="signs cols" style="max-width:none">
         {capabilities.map(c => <li>{c}</li>)}
       </ul>
     </div>

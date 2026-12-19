@@ -10,30 +10,30 @@ const groups = [
   ]},
   { h: "Inspections & Evaluations", faqs: [
     { q: "Should I have a foundation inspection before buying a home?", a: "Yes. A real estate foundation inspection documents accessible conditions in a written report, explains recommended work and provides estimated repair costs, so buyers and sellers can make informed decisions. These transaction inspections are a paid service; estimates for homeowners considering repairs are free." },
-    { q: "What is included in a foundation inspection or floor level survey?", a: "A physical evaluation of the foundation and crawlspace, exterior site conditions, retaining walls, grading and drainage — plus floor elevation measurements when a survey is included. Findings are documented in a written report with photos, recommended repairs and estimated costs when applicable." },
+    { q: "What is included in a foundation inspection or floor level survey?", a: "A physical evaluation of the foundation and crawlspace, exterior site conditions, retaining walls, grading and drainage, plus floor elevation measurements when a survey is included. Findings are documented in a written report with photos, recommended repairs and estimated costs when applicable." },
     { q: "Can you evaluate previous repairs?", a: "Yes. We review visible repairs and available documentation, including previous foundation and seismic work. Concealed conditions may require further investigation." },
   ]},
   { h: "Repairs & Methods", faqs: [
     { q: "Do I need to underpin the entire home?", a: "Not always. Targeted underpinning may be appropriate where movement is concentrated. The scope depends on the existing foundation, loads and site conditions." },
     { q: "Can my home be made perfectly level?", a: "Our objective is to improve elevations and support while limiting damage to existing finishes and framing. The achievable lift varies by property." },
-    { q: "What are helical piers and how do they work?", a: "Helical piers are steel shafts with helical plates advanced into suitable bearing soil to support foundations — for repairs and for new construction. We are a CHANCE® Certified Installer and perform helical pile load testing." },
+    { q: "What are helical piers and how do they work?", a: "Helical piers are steel shafts with helical plates advanced into suitable bearing soil to support foundations, for repairs and for new construction. We are a CHANCE® Certified Installer and perform helical pile load testing." },
     { q: "Can older stone foundations be repaired?", a: "Depending on condition, targeted repairs or replacement with reinforced concrete may be appropriate." },
   ]},
   { h: "Engineering, Seismic & Walls", faqs: [
     { q: "Do I need an engineer or soils report?", a: "Requirements vary by project. We can design or help coordinate the necessary design, geotechnical and permitting steps." },
-    { q: "Does my home need a seismic retrofit?", a: "Homes built before modern seismic codes — especially with raised foundations, cripple walls or unbolted sill plates — often benefit. We evaluate existing connections and recommend only what your structure needs. We participate in the Earthquake Brace + Bolt (EBB) program." },
-    { q: "How do I know if my retaining wall is failing?", a: "Leaning, rotating or bowing, cracking or separation, displacement, and recurring movement after heavy rain are all signs worth evaluating — early repair is usually far less costly than replacement after failure." },
+    { q: "Does my home need a seismic retrofit?", a: "Homes built before modern seismic codes, especially with raised foundations, cripple walls or unbolted sill plates, often benefit. We evaluate existing connections and recommend only what your structure needs. We participate in the Earthquake Brace + Bolt (EBB) program." },
+    { q: "How do I know if my retaining wall is failing?", a: "Leaning, rotating or bowing, cracking or separation, displacement, and recurring movement after heavy rain are all signs worth evaluating. Early repair is usually far less costly than replacement after failure." },
   ]},
 ];
 const all = groups.flatMap(g => g.faqs);
 const schema = { "@context": "https://schema.org", "@type": "FAQPage",
   "mainEntity": all.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) };
 ---
-<Base title="Frequently Asked Questions — John S. Carter Inc." description="Straight answers about foundation cracks, settlement, inspections, repairs, helical piers, seismic retrofits and retaining walls from the Central Coast's foundation experts.">
+<Base title="Frequently Asked Questions | John S. Carter Inc." description="Straight answers about foundation cracks, settlement, inspections, repairs, helical piers, seismic retrofits and retaining walls from the Central Coast's foundation experts.">
   <section class="page-hero">
     <div class="wrap">
       <h1>Frequently asked questions</h1>
-      <p class="lede">Straight answers — including "no repair needed," when that's the honest answer.</p>
+      <p class="lede">Straight answers, including "no repair needed" when that's the honest answer.</p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@ const schema = { "@context": "https://schema.org", "@type": "FAQPage",
 
   <section class="section">
     <div class="wrap" style="max-width:860px">
-      <p>Have a question we haven't answered? <a href="/contact/">Ask us directly</a> — or call or text <a href="tel:8053251772">805-325-1772</a>.</p>
+      <p>Have a question we haven't answered? <a href="/contact/">Ask us directly</a>, or call or text <a href="tel:8053251772">805-325-1772</a>.</p>
     </div>
   </section>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
