@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+
+const faqs = [
+  { q: "What is a helical pier?", a: "A helical pier is a steel shaft with helical plates that is advanced into suitable bearing soil to support a foundation. Helical piers are used to stabilize settling foundations, support new construction and anchor retaining walls." },
+  { q: "Why does certification matter?", a: "Helical foundation systems are engineered products. Installation torque, depth and placement determine their capacity, so correct installation matters as much as the product itself. Certification means our crews are trained on CHANCE products and installation standards." },
+  { q: "Do you perform load testing?", a: "Yes. We perform helical pile load testing to verify capacity where a project or engineer requires it." }
+];
+---
+<Base title="CHANCE® Certified Installer | John S. Carter Inc." description="John S. Carter Inc. is a CHANCE® Certified Installer of helical piers and anchors on the Central Coast, with helical pile load testing for repairs and new construction." current="">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="/">Home</a> / CHANCE&reg; Certified Installer</p>
+      <h1>CHANCE&reg; Certified Installer</h1>
+      <p class="lede">Engineered helical foundation systems, installed by trained and certified crews.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="svc-split">
+        <div class="svc-copy">
+          <img class="chance-mark" src="/images/chance-logo.png" alt="CHANCE, since 1912" width="140" height="57" />
+          <h2>What certification means</h2>
+          <p>CHANCE&reg; manufactures engineered helical piers and anchors used for foundation repair, new construction and earth anchoring. CHANCE products are installed through a network of certified installers: contractors trained and qualified on the products and their installation standards.</p>
+          <p>John S. Carter Inc. is a CHANCE&reg; Certified Installer. Our crews install helical piers and anchors to engineered specifications, verify installation torque to confirm capacity, and perform helical pile load testing where a project requires it.</p>
+          <p>Learn more about CHANCE helical pile systems at <a href="https://www.foundationtechnologies.com/" target="_blank" rel="noopener">Foundation Technologies &rarr;</a></p>
+        </div>
+        <div class="svc-media">
+          <Ph id="CHANCE-01" label="CHANCE helical pier installation: torque motor and crew" ratio="4/3" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Where we use CHANCE&reg; systems</h2>
+      <div class="grid c2" style="margin-top:1.4rem">
+        <div class="card">
+          <h3><a href="/services/foundation-repair/">Foundation Repair &amp; Structural Leveling</a></h3>
+          <p>Helical piers transfer the weight of a settling foundation to competent soil, as part of underpinning, stabilization, lifting and leveling.</p>
+          <a class="more" href="/services/foundation-repair/">Learn more &rarr;</a>
+        </div>
+        <div class="card">
+          <h3><a href="/services/new-construction-deep-foundations/">New Construction &amp; Deep Foundations</a></h3>
+          <p>Helical piles support new foundations, additions and ADUs where shallow systems are not suitable, including limited-access sites.</p>
+          <a class="more" href="/services/new-construction-deep-foundations/">Learn more &rarr;</a>
+        </div>
+      </div>
+      <p style="margin-top:1.4rem; color:var(--gray)">Helical anchors and tiebacks also support our <a href="/services/retaining-walls-hillside/">retaining wall and hillside stabilization</a> work.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>CHANCE&reg; FAQs</h2>
+      {faqs.map(f => (
+        <details class="faq">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

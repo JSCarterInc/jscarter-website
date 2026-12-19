@@ -274,3 +274,10 @@ footer.site .flogo img { width: 230px; margin-bottom: .8rem; }
 @media (max-width: 700px) {
   .area-rows > div { grid-template-columns: 1fr; gap: .25rem; }
 }
+
+/* ---- Chance callout with logo ---- */
+.callout.chance { display: flex; gap: 1.4rem; align-items: center; }
+.callout.chance img { flex: 0 0 auto; width: 112px; height: auto; }
+@media (max-width: 600px) {
+  .callout.chance { flex-direction: column; align-items: flex-start; gap: .8rem; }
+}
